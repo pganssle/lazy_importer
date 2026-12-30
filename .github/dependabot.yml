@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: uv
     directory: /
+    # Setting labels replaces the defaults, so list those too.
+    labels: [dependencies, 'python:uv', skip-changelog]
     versioning-strategy: lockfile-only
     schedule:
       interval: monthly
@@ -12,6 +14,8 @@ updates:
         patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
+    # Setting labels replaces the defaults, so list those too.
+    labels: [dependencies, 'github_actions', skip-changelog]
     schedule:
       interval: monthly
     groups:
