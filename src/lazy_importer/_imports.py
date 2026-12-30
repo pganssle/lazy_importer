@@ -69,7 +69,8 @@ class _Proxy:
         object.__setattr__(self, "_children", {})
         object.__setattr__(self, "_namespaces", [request.namespace])
         object.__setattr__(self, "_lock", threading.RLock())
-        object.__setattr__(self, "_resolved", ())
+        resolved: tuple[Any, ...] = ()
+        object.__setattr__(self, "_resolved", resolved)
         object.__setattr__(self, "_resolving", threading.local())
 
     def _resolve(self) -> Any:
